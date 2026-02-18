@@ -5,8 +5,8 @@ import os
 
 app = Flask(__name__)
 
-# Configuração do Banco de Dados
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
+# Configuração do Banco de Dados (usa variável de ambiente no Docker para persistência)
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('SQLALCHEMY_DATABASE_URI', 'sqlite:///database.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
@@ -36,25 +36,28 @@ class PDF_Premium(FPDF):
         self.ellipse(13.5, y_pos + 2, 3, 3, 'F') 
 
     def header_premium(self, dados):
-        # Nome estilizado
+        # Garante valores não nulos
+        dados = {k: (v or '') for k, v in dados.items()}
+
+        # Nome estilizado (esquerda)
         self.set_font('Arial', 'B', 28)
         self.set_text_color(138, 11, 81)
         nome_partes = dados['nome'].split(' ', 1)
         self.text(20, 25, nome_partes[0].upper())
         if len(nome_partes) > 1:
             self.text(20, 37, nome_partes[1].upper())
-        
+
         self.set_font('Arial', '', 14)
         self.set_text_color(30, 30, 30)
         self.text(20, 48, dados['profissao'])
 
-        # Contatos à direita
+        # Contatos à direita - alinhados verticalmente com o bloco do nome (y 25 a 48)
         self.set_font('Arial', '', 10)
         self.set_text_color(50, 50, 50)
-        self.text(145, 20, f"Tel: {dados['telefone']}")
-        self.text(145, 28, f"Idade: {dados['idade']}")
-        self.text(145, 36, f"Local: {dados['cidade']}")
-        self.text(145, 44, f"E-mail: {dados['email']}")
+        self.text(145, 25, f"Tel: {dados['telefone']}")
+        self.text(145, 33, f"Idade: {dados['idade']}")
+        self.text(145, 41, f"Local: {dados['cidade']}")
+        self.text(145, 49, f"E-mail: {dados['email']}")
         self.ln(55)
 
 @app.route('/', methods=['GET', 'POST'])
@@ -83,14 +86,17 @@ def index():
         pdf.header_premium(dados_form)
         pdf.draw_timeline(pdf.get_y() - 5)
 
+        # Margem esquerda para conteúdo ficar à direita da timeline (linha em x=15)
+        pdf.set_left_margin(25)
+
         # SOBRE MIM
         pdf.section_marker(pdf.get_y())
         pdf.set_font('Arial', 'B', 12)
         pdf.set_text_color(138, 11, 81)
-        pdf.cell(10); pdf.cell(0, 10, "SOBRE MIM", ln=True)
+        pdf.cell(0, 10, "SOBRE MIM", ln=True)
         pdf.set_font('Arial', '', 10); pdf.set_text_color(60, 60, 60)
         objetivo = request.form.get("objetivo", "")
-        pdf.multi_cell(0, 5, objetivo)
+        pdf.multi_cell(0, 5, objetivo or "")
 
         pdf.ln(8)
 
@@ -98,16 +104,16 @@ def index():
         if request.form.get('exibir_exp'):
             pdf.section_marker(pdf.get_y())
             pdf.set_font('Arial', 'B', 12); pdf.set_text_color(138, 11, 81)
-            pdf.cell(10); pdf.cell(0, 10, "EXPERIÊNCIA", ln=True)
-            
+            pdf.cell(0, 10, "EXPERIÊNCIA", ln=True)
+
             for i in range(len(empresas)):
                 if empresas[i].strip():
-                    pdf.cell(10); pdf.set_font('Arial', 'B', 11); pdf.set_text_color(20, 20, 20)
+                    pdf.set_font('Arial', 'B', 11); pdf.set_text_color(20, 20, 20)
                     pdf.cell(0, 6, f"{empresas[i]} - {cargos[i]}", ln=True)
-                    pdf.cell(10); pdf.set_font('Arial', 'I', 9); pdf.set_text_color(100, 100, 100)
-                    pdf.cell(0, 5, periodos[i], ln=True)
-                    pdf.cell(10); pdf.set_font('Arial', '', 10); pdf.set_text_color(60, 60, 60)
-                    pdf.multi_cell(0, 5, atividades[i])
+                    pdf.set_font('Arial', 'I', 9); pdf.set_text_color(100, 100, 100)
+                    pdf.cell(0, 5, periodos[i] or "", ln=True)
+                    pdf.set_font('Arial', '', 10); pdf.set_text_color(60, 60, 60)
+                    pdf.multi_cell(0, 5, atividades[i] if i < len(atividades) else "")
                     pdf.ln(4)
 
         # EDUCAÇÃO
@@ -115,21 +121,21 @@ def index():
             pdf.ln(4)
             pdf.section_marker(pdf.get_y())
             pdf.set_font('Arial', 'B', 12); pdf.set_text_color(138, 11, 81)
-            pdf.cell(10); pdf.cell(0, 10, "EDUCAÇÃO", ln=True)
-            pdf.cell(10); pdf.set_font('Arial', 'B', 11); pdf.set_text_color(20, 20, 20)
+            pdf.cell(0, 10, "EDUCAÇÃO", ln=True)
+            pdf.set_font('Arial', 'B', 11); pdf.set_text_color(20, 20, 20)
             pdf.cell(0, 6, dados_form['escolaridade'], ln=True)
-            pdf.cell(10); pdf.set_font('Arial', '', 10); pdf.set_text_color(60, 60, 60)
-            pdf.cell(0, 5, dados_form['instituicao'], ln=True)
+            pdf.set_font('Arial', '', 10); pdf.set_text_color(60, 60, 60)
+            pdf.cell(0, 5, dados_form['instituicao'] or "", ln=True)
             pdf.ln(8)
 
-        # HABILIDADES (Tratamento para evitar UnicodeEncodeError)
+        # HABILIDADES
         pdf.section_marker(pdf.get_y())
         pdf.set_font('Arial', 'B', 12); pdf.set_text_color(138, 11, 81)
-        pdf.cell(10); pdf.cell(0, 10, "HABILIDADES", ln=True)
-        pdf.cell(10); pdf.set_font('Arial', '', 10); pdf.set_text_color(60, 60, 60)
-        hab_lista = dados_form['habilidades'].split(',')
-        hab_formatada = "  -  ".join([h.strip() for h in hab_lista])
-        pdf.multi_cell(0, 6, hab_formatada)
+        pdf.cell(0, 10, "HABILIDADES", ln=True)
+        pdf.set_font('Arial', '', 10); pdf.set_text_color(60, 60, 60)
+        hab_lista = (dados_form['habilidades'] or "").split(',')
+        hab_formatada = "  -  ".join([h.strip() for h in hab_lista if h.strip()])
+        pdf.multi_cell(0, 6, hab_formatada or "-")
 
         pdf_path = "curriculo_final.pdf"
         pdf.output(pdf_path)
