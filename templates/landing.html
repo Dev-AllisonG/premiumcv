@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}CV Premium - Crie seu currículo profissional{% endblock %}
+{% block content %}
+<div class="landing-hero text-center py-5">
+    <h1 class="display-4 fw-bold mb-3" style="color: var(--main-color);">CV Premium</h1>
+    <p class="lead text-muted mb-4">Crie currículos profissionais em minutos. Cadastre-se e gere seu PDF.</p>
+    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+        <a href="{{ url_for('auth.registro') }}" class="btn btn-lg btn-primary px-4">Criar conta grátis</a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-lg btn-outline-secondary px-4">Já tenho conta</a>
+    </div>
+</div>
+<div class="row g-4 mt-4">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
+                <div class="fs-1 mb-2">📄</div>
+                <h5 class="card-title">PDF Profissional</h5>
+                <p class="card-text text-muted small">Layout premium com timeline e design moderno.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
+                <div class="fs-1 mb-2">📱</div>
+                <h5 class="card-title">Mobile First</h5>
+                <p class="card-text text-muted small">Crie seu CV direto do celular.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
+                <div class="fs-1 mb-2">⚡</div>
+                <h5 class="card-title">Rápido e fácil</h5>
+                <p class="card-text text-muted small">Preencha o formulário e baixe em segundos.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

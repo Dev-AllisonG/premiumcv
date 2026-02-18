@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Entrar - CV Premium{% endblock %}
+{% block content %}
+<div class="auth-card mx-auto">
+    <h2 class="main-title mb-4">Entrar</h2>
+    <form method="POST" action="{{ url_for('auth.login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+            <label class="form-label" for="email">E-mail</label>
+            <input type="email" name="email" id="email" class="form-control form-control-lg" placeholder="seu@email.com" required autofocus>
+        </div>
+        <div class="mb-4">
+            <label class="form-label" for="password">Senha</label>
+            <input type="password" name="password" id="password" class="form-control form-control-lg" required>
+        </div>
+        <button type="submit" class="btn-baixar w-100">Entrar</button>
+    </form>
+    <p class="text-center mt-3 text-muted small">
+        Não tem conta? <a href="{{ url_for('auth.registro') }}" class="text-decoration-none fw-bold" style="color: var(--main-color);">Cadastre-se</a>
+    </p>
+</div>
+{% endblock %}

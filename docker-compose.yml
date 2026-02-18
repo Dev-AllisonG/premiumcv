@@ -6,8 +6,9 @@ services:
     volumes:
       - db-data:/app/data
     environment:
-      - FLASK_APP=app.py
+      - FLASK_APP=run:app
       - FLASK_ENV=development
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-change-in-production}
       - SQLALCHEMY_DATABASE_URI=sqlite:////app/data/database.db
 
 volumes:

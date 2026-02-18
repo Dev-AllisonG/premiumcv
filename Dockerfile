@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Variáveis de ambiente para o Flask
-ENV FLASK_APP=app.py
+ENV FLASK_APP=run:app
 ENV FLASK_ENV=development
 
 # Expõe a porta padrão do Flask

@@ -2,19 +2,64 @@
     --main-color: #8a0b51;
 }
 
-body {
-    background: #f4f7f6;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    padding: 50px 0;
+* {
+    box-sizing: border-box;
 }
 
+body {
+    background: #f4f7f6;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 1rem 0;
+    min-height: 100vh;
+}
+
+/* Navbar responsiva */
+.navbar {
+    padding: 0.75rem 0;
+}
+.navbar-brand {
+    font-size: 1.25rem;
+}
+.navbar-collapse {
+    margin-top: 0.5rem;
+}
+@media (min-width: 992px) {
+    .navbar-collapse {
+        margin-top: 0;
+    }
+}
+
+/* Cards */
 .cv-card {
     background: white;
-    border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     max-width: 900px;
-    margin: auto;
-    padding: 50px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+@media (min-width: 768px) {
+    .cv-card {
+        padding: 2.5rem 3rem;
+        border-radius: 20px;
+    }
+}
+
+.auth-card {
+    max-width: 420px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+}
+
+.cv-list-card {
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.cv-list-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
 .main-title {
@@ -22,17 +67,30 @@ body {
     text-align: center;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
+    font-size: 1.25rem;
+}
+@media (min-width: 768px) {
+    .main-title {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
 }
 
 .section-label {
     border-left: 4px solid var(--main-color);
-    padding-left: 15px;
+    padding-left: 12px;
     color: #333;
     font-weight: 700;
-    margin: 35px 0 20px 0;
+    margin: 1.5rem 0 1rem 0;
     text-transform: uppercase;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
+}
+@media (min-width: 768px) {
+    .section-label {
+        font-size: 0.9rem;
+        margin: 2rem 0 1.25rem 0;
+    }
 }
 
 .form-label {
@@ -42,26 +100,45 @@ body {
     text-transform: uppercase;
 }
 
+.form-control {
+    border-radius: 8px;
+}
+.form-control:focus {
+    border-color: var(--main-color);
+    box-shadow: 0 0 0 0.2rem rgba(138, 11, 81, 0.15);
+}
+
 .exp-box {
     position: relative;
-    background: #fff;
-    border: 1px solid #f0f0f0;
-    padding: 20px;
+    background: #fafafa;
+    border: 1px solid #eee;
+    padding: 1rem;
     border-radius: 12px;
-    margin-bottom: 15px;
+    margin-bottom: 1rem;
+}
+@media (min-width: 768px) {
+    .exp-box {
+        padding: 1.25rem;
+    }
 }
 
 .btn-remove {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 8px;
+    right: 8px;
     background: #ff4d4d;
     color: white;
     border: none;
     border-radius: 50%;
-    width: 25px;
-    height: 25px;
+    width: 28px;
+    height: 28px;
     cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .btn-add {
@@ -69,19 +146,65 @@ body {
     border: 2px dashed #ddd;
     color: var(--main-color);
     width: 100%;
-    padding: 12px;
+    padding: 14px;
     font-weight: bold;
     border-radius: 10px;
-    margin-top: 10px;
+    margin-top: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+.btn-add:hover {
+    background: #f8f8f8;
+    border-color: var(--main-color);
 }
 
 .btn-baixar {
     background: var(--main-color);
     color: white;
     border: none;
-    padding: 18px;
-    border-radius: 15px;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
     font-weight: bold;
-    width: 100%;
-    font-size: 1.1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+}
+.btn-baixar:hover {
+    opacity: 0.95;
+    color: white;
+}
+@media (min-width: 768px) {
+    .btn-baixar {
+        padding: 1.125rem;
+        font-size: 1.1rem;
+    }
+}
+
+/* Landing */
+.landing-hero h1 {
+    font-size: 2rem;
+}
+@media (min-width: 768px) {
+    .landing-hero h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Empty state */
+.empty-state {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Container padding mobile */
+@media (max-width: 576px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    main.container {
+        padding-top: 1rem;
+        padding-bottom: 2rem;
+    }
 }
